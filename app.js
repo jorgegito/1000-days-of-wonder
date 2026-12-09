@@ -56,12 +56,8 @@
     }
 
     if (ac === 'libre') {
-      h += '<button type="button" class="btn-toggle" data-action="toggle" aria-expanded="false" aria-controls="body-' + id + '">' +
-           '<span class="lbl-open">' + bi('Ver la tarjeta', 'Open the card') + '</span>' +
-           '<span class="lbl-close">' + bi('Ocultar tarjeta', 'Hide card') + '</span></button>';
-      h += '<div class="card-body" id="body-' + id + '" hidden>' +
-           '<div class="es">' + langBody(es, 'es') + '</div><div class="en">' + langBody(en, 'en') + '</div>' +
-           '<div class="media-box" data-media="' + id + '"></div></div>';
+      h += '<button type="button" class="btn-toggle" data-action="open" aria-haspopup="dialog">' +
+           bi('Ver la tarjeta', 'Open the card') + '</button>';
     } else {
       var plan = (ac === 'suscripcion' ? 'Membresía · Tarjeta ' : 'Lista de interés · Tarjeta ') + id;
       h += '<div class="blurred-preview" aria-hidden="true">' +
@@ -162,12 +158,62 @@
       box.innerHTML = h;
     });
   }
-  function toggleCard(id, force) {
-    var art = $('#t-' + CSS.escape(id)); if (!art) return;
-    var btn = $('.btn-toggle', art), body = $('.card-body', art); if (!btn || !body) return;
-    var open = typeof force === 'boolean' ? force : btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', open); body.hidden = !open; art.classList.toggle('open', open);
-    if (open) { loadMedia(id, $('.media-box', body)); setTimeout(function () { art.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+  /* ---------- tarjeta abierta (ventana) ---------- */
+  function cardPair(id) {
+    var st = S.data[S.cur]; if (!st) return null;
+    var en = st.en.cards.length ? st.en : st.es, out = null;
+    st.es.cards.forEach(function (c, i) { if (c.id === id) out = { es: c, en: en.cards[i] || c }; });
+    return out;
+  }
+  function openCards() {
+    var st = S.data[S.cur]; if (!st) return [];
+    return st.es.cards.filter(function (c) { return acceso(c.id, c.n) === 'libre'; }).map(function (c) { return c.id; });
+  }
+  function renderCardModal(id) {
+    var pr = cardPair(id); if (!pr) return false;
+    var es = pr.es, en = pr.en, meta = S.cat.etapas.filter(function (e) { return e.id === S.cur; })[0];
+    var h = '<span class="card-tag tag-libre"><span aria-hidden="true">✓</span> ' + bi('Tarjeta ' + id + ' · Abierta', 'Card ' + id + ' · Open') + '</span>';
+    h += '<h4 id="cm-title">' + bi(M(es.titulo), M(en.titulo)) + '</h4>';
+    var mt = ['⏱ ' + bi(M(stripDot(es.duracion)), M(stripDot(en.duracion)))];
+    if (es.periodo) mt.push(bi(M(es.periodo), M(en.periodo || es.periodo)));
+    h += '<p class="card-meta">' + mt.join(' · ') + '</p>';
+    h += '<p class="card-routine"><strong>' + bi('Rutina diaria:', 'Daily routine:') + '</strong> ' + bi(M(es.rutina), M(en.rutina)) + '</p>';
+    h += '<div class="card-body"><div class="es">' + langBody(es, 'es') + '</div><div class="en">' + langBody(en, 'en') + '</div>' +
+         '<div class="media-box" data-media="' + id + '"></div></div>';
+    if (meta && meta.aviso_salud) {
+      h += '<p class="health-note">' + bi('Contenido educativo: no sustituye la valoración ni las indicaciones de tu profesional de salud.',
+        'Educational content: it does not replace the assessment or advice of your health professional.') + '</p>';
+    }
+    var ids = openCards(), i = ids.indexOf(id), pv = ids[i - 1], nx = ids[i + 1];
+    h += '<div class="card-modal-nav">' +
+         (pv ? '<button type="button" class="btn-secondary" data-action="open" data-id="' + pv + '">← ' + bi('Anterior', 'Previous') + '</button>' : '<span></span>') +
+         '<button type="button" class="btn-secondary" data-action="close-card">' + bi('Cerrar', 'Close') + '</button>' +
+         (nx ? '<button type="button" class="btn-secondary" data-action="open" data-id="' + nx + '">' + bi('Siguiente', 'Next') + ' →</button>' : '<span></span>') + '</div>';
+    $('#cm-content').innerHTML = h;
+    loadMedia(id, $('#cm-content .media-box'));
+    return true;
+  }
+  function openCard(id, opener) {
+    var m = $('#card-modal');
+    if (!m.classList.contains('open')) S.cardOpener = opener || document.activeElement;
+    if (!renderCardModal(id)) return;
+    m.classList.add('open'); document.body.classList.add('modal-lock');
+    $('.modal-box', m).scrollTop = 0;
+    try { var u = new URL(location.href); u.searchParams.set('tarjeta', id); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+    setTimeout(function () { $('.modal-close', m).focus(); }, 30);
+  }
+  function closeCard() {
+    var m = $('#card-modal'); if (!m.classList.contains('open')) return;
+    m.classList.remove('open'); document.body.classList.remove('modal-lock');
+    $('#cm-content').innerHTML = '';
+    try { var u = new URL(location.href); u.searchParams.delete('tarjeta'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+    var o = S.cardOpener; if (o && document.body.contains(o) && o.focus) o.focus();
+  }
+  function buildCardModal() {
+    var d = document.createElement('div');
+    d.className = 'modal-backdrop'; d.id = 'card-modal'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'cm-title');
+    d.innerHTML = '<div class="modal-box card-modal-box"><button type="button" class="modal-close" data-action="close-card" aria-label="Cerrar / Close">×</button><div id="cm-content"></div></div>';
+    document.body.appendChild(d);
   }
 
   /* ---------- idioma ---------- */
@@ -237,6 +283,7 @@
 
   function init() {
     try { var saved = localStorage.getItem('d1000-lang'); if (saved) setLang(saved); } catch (e) {}
+    buildCardModal();
     $('#year').textContent = new Date().getFullYear();
     if (location.protocol === 'file:') {
       fail(bi('Para ver las tarjetas abre el sitio desde GitHub Pages o desde un servidor local (los navegadores no permiten leer archivos desde el disco).',
@@ -255,10 +302,7 @@
       if (t && !e) e = +String(t).split('.')[0];
       S.cur = (e >= 1 && e <= S.cat.etapas.length) ? e : 1;
       renderPills(); renderStage();
-      if (t) {
-        toggleCard(t, true);
-        var art = $('#t-' + CSS.escape(t)); if (art) setTimeout(function () { art.scrollIntoView({ block: 'center' }); }, 50);
-      }
+      if (t) openCard(t);
     }).catch(function () {
       fail(bi('No se pudo cargar el catálogo de contenido. Inténtalo de nuevo en unos minutos.', 'The content catalog could not be loaded. Please try again in a few minutes.'));
     });
@@ -269,15 +313,17 @@
     if (t) {
       var a = t.getAttribute('data-action');
       if (a === 'stage') selectStage(t.getAttribute('data-stage'));
-      else if (a === 'toggle') toggleCard(t.closest('.strategy-card').getAttribute('data-id'));
+      else if (a === 'open') openCard(t.getAttribute('data-id') || t.closest('.strategy-card').getAttribute('data-id'), t.getAttribute('data-id') ? null : t);
+      else if (a === 'close-card') closeCard();
       else if (a === 'unlock') openModal(t.getAttribute('data-plan'), t);
       return;
     }
     if (ev.target.id === 'inquiry-modal') closeModal();
+    if (ev.target.id === 'card-modal') closeCard();
   });
   document.addEventListener('keydown', function (ev) {
-    var m = $('#inquiry-modal'); if (!m.classList.contains('open')) return;
-    if (ev.key === 'Escape') { closeModal(); return; }
+    var m = $('.modal-backdrop.open'); if (!m) return;
+    if (ev.key === 'Escape') { if (m.id === 'card-modal') closeCard(); else closeModal(); return; }
     if (ev.key === 'Tab') {
       var f = focusables(m); if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
