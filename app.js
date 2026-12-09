@@ -137,22 +137,23 @@
   }
 
   /* ---------- video y audio por convención de nombre ---------- */
-  function exists(url) {
+  function exists(url, html) {
     if (url in S.media) return Promise.resolve(S.media[url]);
     return fetch(url, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
       var ct = r.headers.get('content-type') || '';
-      var ok = r.ok && !/text\/html/i.test(ct);
+      var ok = r.ok && (html || !/text\/html/i.test(ct));
       S.media[url] = ok; return ok;
     }).catch(function () { S.media[url] = false; return false; });
   }
   function loadMedia(id, box) {
     if (!box || box.getAttribute('data-loaded')) return;
     box.setAttribute('data-loaded', '1');
-    var v = 'media/video/' + id + '.mp4', a = 'media/audio/' + id + '.mp3';
-    Promise.all([exists(v), exists(a)]).then(function (r) {
+    var v = 'media/video/' + id + '.mp4', a = 'media/audio/' + id + '.mp3', d = 'demos/tarjeta-' + String(id).replace('.', '-') + '.html';
+    Promise.all([exists(v), exists(a), exists(d, true)]).then(function (r) {
       var h = '';
-      h += r[0] ? '<div><div class="media-label">🎬 ' + bi('Mini-video', 'Mini video') + '</div><video controls preload="metadata" playsinline src="' + v + '"></video></div>'
-                : '<p class="media-soon">🎬 ' + bi('Mini-video: próximamente', 'Mini video: coming soon') + '</p>';
+      if (r[0]) h += '<div><div class="media-label">🎬 ' + bi('Mini-video', 'Mini video') + '</div><video controls preload="metadata" playsinline src="' + v + '"></video></div>';
+      else if (r[2]) h += '<a class="media-demo" href="' + d + '" target="_blank" rel="noopener">🎬 ' + bi('Ver demo', 'Watch demo') + ' <small>' + bi('(versión de prueba)', '(trial version)') + '</small></a>';
+      else h += '<p class="media-soon">🎬 ' + bi('Mini-video: próximamente', 'Mini video: coming soon') + '</p>';
       h += r[1] ? '<div><div class="media-label">🎧 ' + bi('Audio de Maricarmen', 'Audio by Maricarmen') + '</div><audio controls preload="none" src="' + a + '"></audio></div>'
                 : '<p class="media-soon">🎧 ' + bi('Audio: próximamente', 'Audio: coming soon') + '</p>';
       box.innerHTML = h;
