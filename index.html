@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1000 Days of Wonder · App &amp; Comunidad Bilingüe</title>
+<meta name="description" content="Programa educativo bilingüe para los primeros 1,000 días de vida: micro-estrategias de 3 minutos para la gestación y hasta los 24 meses.">
+<!-- Versión de prueba: quitar la línea siguiente al lanzar el sitio productivo -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="lang-es">
+  <a class="skip-link" href="#app-demo"><span class="es">Ir a las tarjetas</span><span class="en">Skip to the cards</span></a>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand"><span class="brand-dot"></span> 1000 Days of Wonder</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#app-demo"><span class="es">Probar la App</span><span class="en">Try the App</span></a>
+        <a href="#bienvenida"><span class="es">Bienvenida</span><span class="en">Welcome</span></a>
+        <a href="#nosotros"><span class="es">Misión y Visión</span><span class="en">Mission &amp; Vision</span></a>
+        <a href="#servicios"><span class="es">Membresía y Certificado</span><span class="en">Membership &amp; Certificate</span></a>
+        <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" id="btn-es" aria-pressed="true" onclick="setLang('es')">ES</button>
+          <button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge es">Programa Educativo Bilingüe · Gestación a 24 Meses</span>
+        <span class="badge en">Bilingual Educational Program · Pregnancy to 24 Months</span>
+        <h1 class="es">Ciencia con ternura para los primeros 1,000 días de vida</h1>
+        <h1 class="en">Science with tenderness for the first 1,000 days of life</h1>
+        <p class="es">Explora gratis nuestras micro-estrategias cotidianas de <strong>3 minutos (Regla 3x1)</strong> diseñadas para transformar cada rutina con tu bebé en apego positivo, lenguaje bilingüe y desarrollo cerebral, sin culpas.</p>
+        <p class="en">Explore our everyday <strong>3-minute micro-strategies (3x1 Rule)</strong> for free—designed to turn every daily routine with your baby into positive attachment, bilingual language, and brain development, guilt-free.</p>
+        <div class="cta-group">
+          <a href="#app-demo" class="btn-primary"><span class="es">Probar Estrategias Gratis Ahora</span><span class="en">Try Free Strategies Now</span></a>
+          <a href="#contacto" class="btn-secondary"><span class="es">Conectar con Maricarmen</span><span class="en">Connect with Maricarmen</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-photo-frame">
+          <img id="img-portada" src="media/img/portada.jpeg" alt="Ilustración de una madre sonriendo a su bebé en brazos" onerror="this.style.display='none';document.getElementById('hero-fallback').style.display='flex'">
+          <div class="hero-fallback" id="hero-fallback"><span class="serif" style="font-size:1.4rem">1000 Days of Wonder</span></div>
+          <div class="floating-pill">
+            <span><strong class="es">Regla 3x1:</strong><strong class="en">3x1 Rule:</strong> <span class="es">3 min al día · <span data-count="etapas">11</span> Etapas</span><span class="en">3 min/day · <span data-count="etapas">11</span> Stages</span></span>
+            <span style="color:var(--mint-deep); font-weight:800;"><span data-count="libre">33</span> <span class="es">Tarjetas Gratis</span><span class="en">Free Cards</span></span>
+          </div>
+        </div>
+        <p class="photo-caption es" style="margin-top:26px">Imagen ilustrativa creada con IA.</p>
+        <p class="photo-caption en" style="margin-top:26px">Illustrative image created with AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP: TARJETAS -->
+  <section id="app-demo" class="app-section">
+    <div class="container">
+      <h2 class="section-title es">Explora el Programa · Elige la Etapa de tu Bebé</h2>
+      <h2 class="section-title en">Explore the Program · Select Your Baby's Stage</h2>
+      <p class="section-subtitle es">Elige tu etapa actual para practicar hoy mismo las <strong>tarjetas abiertas</strong> y descubre cómo funciona el acceso completo a las <span data-count="total">66</span> micro-estrategias.</p>
+      <p class="section-subtitle en">Select your current stage to practice today's <strong>open cards</strong> and see how full access to all <span data-count="total">66</span> micro-strategies works.</p>
+
+      <div class="app-shell">
+        <div class="app-topbar">
+          <div class="app-topbar-title">
+            <span aria-hidden="true">✨</span>
+            <span class="es">Guía Interactiva 1000 Days of Wonder (versión de prueba)</span>
+            <span class="en">1000 Days of Wonder Interactive Guide (trial version)</span>
+          </div>
+          <div class="app-topbar-hint">
+            <span class="es">Haz clic en una etapa para ver sus tarjetas:</span>
+            <span class="en">Click a stage to view its cards:</span>
+          </div>
+        </div>
+        <div class="stage-pills" id="stage-pills" role="group" aria-label="Etapas"></div>
+        <div id="active-stage-view"><p class="state-msg">…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA DE BIENVENIDA -->
+  <section id="bienvenida">
+    <div class="container">
+      <h2 class="section-title es">Carta de Bienvenida</h2>
+      <h2 class="section-title en">Welcome Letter</h2>
+      <div class="letter-card">
+        <div class="es">
+          <div class="letter-date">Diciembre de 2026</div>
+          <p><strong>Querida mamá, bienvenida a 1000 Days of Wonder.</strong></p>
+          <p>Soy Maricarmen, una maestra profundamente enamorada de enseñar y de acompañar procesos humanos. A lo largo de mi trayectoria en las aulas y en la formación educativa, he visto cómo nacen los grandes aprendizajes, pero estoy convencida de que no existe una labor más trascendente, hermosa y desafiante que la mayor empresa de una madre: formar a otro ser humano.</p>
+          <p>Sé que hoy transitas una etapa extraordinaria, llena de ilusión y amor, ya sea que estés sintiendo los primeros latidos de tu bebé dentro de ti durante el embarazo o abrazándolo en sus primeros meses de vida. Pero también sé que, sin importar cómo sea tu ritmo de vida o tu rutina diaria, el deseo profundo de dar lo mejor a tu hijo convive con mil responsabilidades y, a veces, con esa pregunta silenciosa sobre cómo aprovechar mejor cada momento juntos. Quiero decirte desde el corazón que no necesitas horas interminables ni fórmulas perfectas para empezar a tejer un vínculo profundo y seguro con tu hijo. La ciencia del desarrollo infantil nos recuerda que los primeros 1,000 días de vida —desde la gestación hasta los dos años— son una ventana irrepetible donde el cerebro y el corazón de tu bebé se nutren desde el vientre y florecen a través de pequeñas interacciones cotidianas llenas de presencia, calma y ternura.</p>
+          <p>Por eso nace esta comunidad: para acompañarte desde ese primer encuentro prenatal en el que le hablas o acaricias tu vientre, hasta cada rutina de sus primeros dos años —el cambio de pañal, la hora de comer, el baño, un abrazo antes de salir—, convirtiéndolas en micro-momentos de conexión real y apego positivo, sin sumar cargas ni culpas a tu día.</p>
+          <p>Pongo en tus manos todo mi amor, mi alegría, mi entusiasmo, mi experiencia docente y el respaldo de la investigación educativa para acompañarte a dar lo mejor de ti en este camino de la maternidad. Aquí no vienes a recibir lecciones rígidas, sino a encontrar una gran familia donde vamos caminando juntas y creciendo juntas, paso a paso, celebrando cada pequeño logro y sosteniéndonos en los días difíciles.</p>
+          <p>Toma mi mano, respira hondo y confía plenamente en tu capacidad para guiar esta vida que comienza. Te invito a caminar juntas y por una senda segura.</p>
+          <div class="letter-signature">Con todo mi cariño y entusiasmo,<br>Maricarmen · Fundadora de 1000 Days of Wonder</div>
+        </div>
+        <div class="en">
+          <div class="letter-date">December 2026</div>
+          <p><strong>Dear Mom, welcome to 1000 Days of Wonder.</strong></p>
+          <p>I am Maricarmen, a teacher deeply in love with teaching and guiding human growth. Throughout my career in classrooms and educational training, I have witnessed how great learning is born, yet I am convinced there is no more transcendent, beautiful, and challenging endeavor than a mother's greatest undertaking: raising and shaping another human being.</p>
+          <p>I know you are walking through an extraordinary season filled with hope and love—whether you are feeling your baby's first heartbeats within you during pregnancy or holding them in your arms during these early months of life. Yet I also know that, regardless of your daily pace or routine, your deep desire to give your child the very best goes hand in hand with countless responsibilities—and sometimes with that quiet question of how to make the most of every moment together. I want to tell you from the bottom of my heart that you do not need endless hours or rigid formulas to begin weaving a deep, secure bond with your child. Early childhood science reminds us that the first 1,000 days of life—from pregnancy through age two—are an unrepeatable window in which your baby's brain and heart are nourished from the womb and blossom through small, everyday interactions filled with presence, calm, and tenderness.</p>
+          <p>That is why this community was born: to walk alongside you from that very first prenatal encounter when you speak to or gently caress your belly, through every daily routine of their first two years—diaper changes, feeding times, bath time, a warm hug before heading out—turning them into micro-moments of genuine connection and positive attachment, without adding pressure or guilt to your day.</p>
+          <p>I place in your hands all my love, my joy, my enthusiasm, my teaching experience, and the backing of educational research to help you bring forth your very best on this journey of motherhood. Here, you do not come to receive rigid lessons, but to find a big family where we walk together and grow together, step by step, celebrating every small milestone and holding one another up on the hard days.</p>
+          <p>Take my hand, take a deep breath, and trust wholeheartedly in your capacity to guide this new life. I invite you to walk together along a safe, loving path.</p>
+          <div class="letter-signature">With all my love and enthusiasm,<br>Maricarmen · Founder of 1000 Days of Wonder</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN, VISIÓN Y VALORES -->
+  <section id="nosotros" class="mv-section">
+    <div class="container">
+      <h2 class="section-title es">Misión, Visión y Valores Fundamentales</h2>
+      <h2 class="section-title en">Mission, Vision &amp; Core Values</h2>
+      <p class="section-subtitle es">Nuestro compromiso educativo y humano con cada familia.</p>
+      <p class="section-subtitle en">Our educational and human commitment to every family.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="es">Misión</h3><h3 class="en">Mission</h3>
+          <p class="es">Acompañar con amor, entusiasmo y respaldo científico a todas las madres comprometidas con una crianza consciente y afectiva —adaptándonos al ritmo real de su vida diaria— desde la gestación hasta los dos años de vida de sus hijos, transformando sus rutinas cotidianas en micro-momentos de apego positivo y estimulación temprana mediante estrategias prácticas de tres minutos, libres de culpa y diseñadas para desplegar el máximo potencial humano de cada bebé desde el hogar.</p>
+          <p class="en">To guide all mothers committed to conscious, loving parenting—adapting seamlessly to the real pace of their daily lives—with warmth, enthusiasm, and scientific backing from pregnancy through their child's second year, transforming everyday routines into three-minute micro-moments of positive attachment and early stimulation, guilt-free and designed to unlock every baby's fullest human potential right from home.</p>
+        </div>
+        <div class="card">
+          <h3 class="es">Visión</h3><h3 class="en">Vision</h3>
+          <p class="es">Consolidarnos como la comunidad educativa bilingüe de referencia para la crianza consciente y receptiva en la primera infancia, impulsando una generación de familias que construyen vínculos seguros, regulación emocional y curiosidad intelectual desde los primeros 1,000 días, a través de modelos psicoeducativos accesibles, humanos y sostenibles en la vida cotidiana.</p>
+          <p class="en">To become the leading bilingual educational community for conscious, responsive early parenting, empowering a generation of families to build secure bonds, emotional regulation, and intellectual curiosity during the first 1,000 days through accessible, compassionate, and sustainable everyday psychoeducational models.</p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item">
+          <h4 class="es">Presencia sobre perfección</h4><h4 class="en">Presence over perfection</h4>
+          <p class="es">Creemos en el poder transformador de tres minutos de atención plena anclados a las rutinas reales de cada familia.</p>
+          <p class="en">We believe in the transformative power of three minutes of mindful attention anchored to each family's real daily routines.</p>
+        </div>
+        <div class="value-item">
+          <h4 class="es">Ciencia con ternura</h4><h4 class="en">Science with tenderness</h4>
+          <p class="es">Traducimos la evidencia del neurodesarrollo y el cuidado cariñoso en acciones cotidianas sencillas, cálidas y aplicables.</p>
+          <p class="en">We translate neurodevelopmental evidence and nurturing care into simple, warm, and actionable everyday practices.</p>
+        </div>
+        <div class="value-item">
+          <h4 class="es">Cero culpa materna</h4><h4 class="en">Zero maternal guilt</h4>
+          <p class="es">Acompañamos sin juzgar, fortaleciendo la confianza, la alegría y la intuición de cada mamá en su propia empresa de formar a un ser humano.</p>
+          <p class="en">We walk alongside mothers without judgment, strengthening their confidence, joy, and intuition in their great endeavor of raising a human being.</p>
+        </div>
+        <div class="value-item">
+          <h4 class="es">Comunidad que sostiene</h4><h4 class="en">A supportive community</h4>
+          <p class="es">Caminamos y crecemos juntas, creando redes de apoyo empáticas entre madres y guía educativa experta.</p>
+          <p class="en">We walk and grow together, weaving empathetic support networks among mothers with expert educational guidance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS Y CERTIFICADO -->
+  <section id="servicios" class="services-section">
+    <div class="container">
+      <h2 class="section-title es">Membresías, Servicios y Certificado</h2>
+      <h2 class="section-title en">Memberships, Services &amp; Certificate</h2>
+      <p class="section-subtitle es">Comienza gratis hoy y da el siguiente paso cuando estés lista para vivir la experiencia completa.</p>
+      <p class="section-subtitle en">Start for free today and take the next step whenever you're ready for the complete experience.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <span class="card-tag tag-libre es">Plan Explorador · Gratis</span>
+            <span class="card-tag tag-libre en">Explorer Plan · Free</span>
+            <h3 class="es">Muestra Gratuita</h3><h3 class="en">Free Sample</h3>
+            <ul>
+              <li class="es"><span data-count="libre">33</span> micro-estrategias bilingües abiertas.</li>
+              <li class="en"><span data-count="libre">33</span> open bilingual micro-strategies.</li>
+              <li class="es">Guía práctica de 3 minutos integrada a tus rutinas diarias.</li>
+              <li class="en">Practical 3-minute guide woven into your daily routines.</li>
+              <li class="es">Fundamento claro en cada tarjeta.</li>
+              <li class="en">Clear rationale on every card.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-secondary" onclick="openModal('Muestra Gratuita', this)"><span class="es">Recibir Guía Gratuita</span><span class="en">Get Free Guide</span></button>
+        </div>
+
+        <div class="service-card featured">
+          <div>
+            <span class="card-tag tag-suscripcion es">Acceso Total</span>
+            <span class="card-tag tag-suscripcion en">Full Access</span>
+            <h3 class="es">Membresía 1000 Days of Wonder</h3><h3 class="en">1000 Days of Wonder Membership</h3>
+            <ul>
+              <li class="es">Desbloqueo completo de las <strong><span data-count="etapas">11</span> etapas y <span data-count="total">66</span> tarjetas bilingües (ES/EN)</strong>.</li>
+              <li class="en">Full unlock of all <strong><span data-count="etapas">11</span> stages and <span data-count="total">66</span> bilingual cards (ES/EN)</strong>.</li>
+              <li class="es">Tips opcionales de profundización y acompañamiento comunitario.</li>
+              <li class="en">Optional enrichment tips and supportive community guidance.</li>
+              <li class="es"><strong>Certificado personalizado</strong> al culminar los primeros 1,000 días.</li>
+              <li class="en"><strong>Personalized Certificate</strong> upon completing the first 1,000 days.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-primary" onclick="openModal('Membresía Completa 1000 Days of Wonder', this)"><span class="es">Desbloquear Programa Completo</span><span class="en">Unlock Full Program</span></button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="card-tag tag-libre es">Acompañamiento 1:1 y Aliados</span>
+            <span class="card-tag tag-libre en">1:1 &amp; Partner Guidance</span>
+            <h3 class="es">Asesoría Educativa Familiar</h3><h3 class="en">Family Educational Guidance</h3>
+            <ul>
+              <li class="es">Sesiones personalizadas con Maricarmen para adaptar la Regla 3x1 a tu hogar.</li>
+              <li class="en">Personalized sessions with Maricarmen to tailor the 3x1 Rule to your home.</li>
+              <li class="es">Diseño de rutinas bilingües y apego positivo sin culpa.</li>
+              <li class="en">Bilingual routine design and guilt-free positive attachment.</li>
+              <li class="es">Charlas y talleres para grupos de madres y consultorios aliados.</li>
+              <li class="en">Talks and workshops for mothers' groups and partner clinics.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-secondary" onclick="openModal('Asesoría Educativa Familiar 1:1', this)"><span class="es">Agendar Conversación</span><span class="en">Schedule a Conversation</span></button>
+        </div>
+      </div>
+
+      <div class="cert-preview">
+        <span class="badge es">Reconocimiento al Culminar el Programa</span>
+        <span class="badge en">Recognition Upon Program Completion</span>
+        <h3 class="es">Certificado de Desarrollo Integral, Presencia y Florecimiento</h3>
+        <h3 class="en">Certificate of Holistic Development, Presence &amp; Flourishing</h3>
+        <p class="es"><em>"Otorgado con profunda alegría a [Nombre de Mamá / Mamá y Papá] y a su pequeño tesoro [Nombre del Bebé], por haber nutrido, día a día durante sus primeros 1,000 días de vida, su mente, su lenguaje y su corazón a través de tu voz, tu mirada y tu tiempo presente. Florecemos juntos... sigamos caminando."</em></p>
+        <p class="en"><em>"Presented with deep joy to [Mom's Name / Mom &amp; Dad] and their little wonder [Baby's Name], for nurturing, day by day across their first 1,000 days of life, their mind, language, and heart through your voice, your gaze, and your undivided presence. We flourish together... let's keep walking."</em></p>
+        <p style="margin-top:16px; font-weight:800;">Maricarmen · Fundadora · 1000 Days of Wonder</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact-section">
+    <div class="container">
+      <h2 class="section-title es">Tarjeta de Contacto</h2>
+      <h2 class="section-title en">Contact Card</h2>
+      <p class="section-subtitle es">Guarda mi contacto en tu teléfono o escríbeme directamente para recibir información.</p>
+      <p class="section-subtitle en">Save my contact to your phone or write to me directly for more information.</p>
+
+      <div class="biz-card">
+        <div class="avatar-wrap">
+          <img id="img-maricarmen" src="media/img/maricarmen.jpeg" alt="Miss Maricarmen Martínez Gutierrez, fundadora de 1000 Days of Wonder">
+        </div>
+        <div>
+          <h3 style="font-size:1.75rem; margin-bottom:4px;">Miss Maricarmen Martínez Gutierrez</h3>
+          <div class="biz-role es">Fundadora y Directora Académica · 1000 Days of Wonder</div>
+          <div class="biz-role en">Founder &amp; Academic Director · 1000 Days of Wonder</div>
+          <p class="biz-bio es">Educadora bilingüe con 26 años de trayectoria, Licenciada en Derecho, Maestra en Tecnología Educativa y Aprendizaje Digital, y especialista en Dirección de Centros Educativos (Universidad Panamericana). Certificada Apple Teacher y formada en el marco del Bachillerato Internacional (IB).</p>
+          <p class="biz-bio en">Bilingual educator with 26 years of experience, holding a Law degree, a Master's in Educational Technology &amp; Digital Learning, and specializing in Educational Leadership (Universidad Panamericana). Certified Apple Teacher and IB-trained educator.</p>
+          <div class="biz-actions">
+            <button type="button" class="btn-primary" onclick="openModal('Información General', this)"><span class="es">Solicitar Información</span><span class="en">Request Information</span></button>
+            <button type="button" class="btn-secondary" onclick="downloadVCard()"><span class="es">Guardar Contacto (.vcf)</span><span class="en">Save Contact (.vcf)</span></button>
+            <a href="mailto:maricarmen.mariabonita@gmail.com?subject=1000%20Days%20of%20Wonder" class="btn-secondary">maricarmen.mariabonita@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- SOLICITUD -->
+  <div class="modal-backdrop" id="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Cerrar / Close">×</button>
+      <h3 id="modal-title" style="font-size:1.5rem; margin-bottom:8px;"><span class="es">Conecta con 1000 Days of Wonder</span><span class="en">Connect with 1000 Days of Wonder</span></h3>
+      <p style="font-size:.93rem; color:var(--text-muted); margin-bottom:16px;" class="es">Completa tus datos y se abrirá tu correo listo para enviarme tu solicitud directamente.</p>
+      <p style="font-size:.93rem; color:var(--text-muted); margin-bottom:16px;" class="en">Fill in your details to open an email pre-addressed to me with your inquiry.</p>
+      <form onsubmit="sendInquiry(event)">
+        <label for="inq-name"><span class="es">Tu nombre</span><span class="en">Your name</span></label>
+        <input type="text" id="inq-name" required placeholder="Ej. Sofía Ramírez" autocomplete="name">
+        <label for="inq-stage"><span class="es">Etapa de tu bebé</span><span class="en">Your baby's stage</span></label>
+        <select id="inq-stage">
+          <option value="Gestación (Trimestres 1-3)">Gestación / Pregnancy (Trimestres 1–3)</option>
+          <option value="0 a 6 meses">0 a 6 meses / 0–6 months</option>
+          <option value="7 a 12 meses">7 a 12 meses / 7–12 months</option>
+          <option value="13 a 24 meses">13 a 24 meses / 13–24 months</option>
+          <option value="Consultorio / Alianza">Consultorio médico o institución aliada / Clinic partner</option>
+        </select>
+        <label for="inq-plan"><span class="es">Modalidad de interés</span><span class="en">Program interest</span></label>
+        <input type="text" id="inq-plan" readonly>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;"><span class="es">Enviar Solicitud por Correo</span><span class="en">Send Email Inquiry</span></button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>1000 Days of Wonder</strong> · Maricarmen</p>
+    <p class="es">Inspirado en evidencia de neurociencia cognitiva y del desarrollo, apego seguro y psicología positiva.</p>
+    <p class="en">Inspired by cognitive &amp; developmental neuroscience, secure attachment, and positive psychology.</p>
+    <p class="es">Contenido educativo; no sustituye la atención de tu profesional de salud.</p>
+    <p class="en">Educational content; it does not replace care from your health professional.</p>
+    <p>© <span id="year">2026</span> Maricarmen Martínez Gutierrez. <span class="es">Todos los derechos reservados.</span><span class="en">All rights reserved.</span> · <a href="legal.html"><span class="es">Términos y privacidad</span><span class="en">Terms &amp; privacy</span></a></p>
+  </footer>
+
+  <script src="js/parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

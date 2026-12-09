@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Términos y privacidad · 1000 Days of Wonder</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="lang-es">
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="brand"><span class="brand-dot"></span> 1000 Days of Wonder</a>
+    <nav class="nav-links">
+      <a href="index.html"><span class="es">← Volver al sitio</span><span class="en">← Back to the site</span></a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn active" id="btn-es" aria-pressed="true" onclick="setL('es')">ES</button>
+        <button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setL('en')">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="legal-wrap">
+  <div class="es">
+    <h1>Términos de uso y aviso de privacidad</h1>
+    <p class="legal-flag">Versión de prueba. Estos textos se revisarán y ampliarán con asesoría legal antes del lanzamiento del sitio productivo.</p>
+
+    <h2 id="terminos">Términos de uso</h2>
+    <ul>
+      <li><strong>Titularidad.</strong> Los textos, tarjetas, imágenes, videos, audios, diseño y código de este sitio son obra de Maricarmen Martínez Gutierrez y están protegidos por la legislación de derechos de autor. Todos los derechos reservados.</li>
+      <li><strong>Uso permitido.</strong> Puedes usar el contenido para tu práctica personal y familiar, sin fines comerciales.</li>
+      <li><strong>Uso no permitido.</strong> Sin autorización previa y por escrito no se permite copiar, reproducir, distribuir, publicar, traducir, grabar, vender ni usar el contenido para entrenar sistemas de inteligencia artificial.</li>
+      <li><strong>No es consejo médico.</strong> El contenido es educativo y no sustituye la valoración ni las indicaciones de tu profesional de salud. Ante cualquier duda sobre tu embarazo o la salud de tu bebé, consúltalo.</li>
+      <li><strong>Versión de prueba.</strong> El contenido, las modalidades de acceso y los precios pueden cambiar.</li>
+      <li><strong>Contacto.</strong> maricarmen.mariabonita@gmail.com</li>
+    </ul>
+
+    <h2 id="privacidad">Aviso de privacidad (versión simplificada de prueba)</h2>
+    <ul>
+      <li><strong>Responsable:</strong> Maricarmen Martínez Gutierrez. Domicilio: [por confirmar antes del lanzamiento].</li>
+      <li><strong>Qué datos recibimos.</strong> Este sitio no guarda datos. Si usas el formulario de solicitud, se abre tu programa de correo con un mensaje dirigido a Maricarmen que incluye el nombre y la etapa que tú escribes; los datos llegan a su correo cuando tú lo envías.</li>
+      <li><strong>Para qué los usamos.</strong> Únicamente para responder a tu solicitud de información.</li>
+      <li><strong>Con quién los compartimos.</strong> No los vendemos ni los compartimos con terceros.</li>
+      <li><strong>Tus derechos.</strong> Puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento de tus datos escribiendo al correo de contacto.</li>
+      <li><strong>Datos de menores.</strong> No solicitamos datos de bebés ni de niños.</li>
+    </ul>
+  </div>
+
+  <div class="en">
+    <h1>Terms of use and privacy notice</h1>
+    <p class="legal-flag">Trial version. These texts will be reviewed and expanded with legal advice before the production launch.</p>
+
+    <h2>Terms of use</h2>
+    <ul>
+      <li><strong>Ownership.</strong> The texts, cards, images, videos, audio, design and code on this site are the work of Maricarmen Martínez Gutierrez and are protected by copyright law. All rights reserved.</li>
+      <li><strong>Permitted use.</strong> You may use the content for your personal and family practice, non-commercially.</li>
+      <li><strong>Prohibited use.</strong> Without prior written authorization you may not copy, reproduce, distribute, publish, translate, record, sell, or use the content to train artificial intelligence systems.</li>
+      <li><strong>Not medical advice.</strong> The content is educational and does not replace the assessment or advice of your health professional. If you have any concern about your pregnancy or your baby’s health, consult them.</li>
+      <li><strong>Trial version.</strong> Content, access options and prices may change.</li>
+      <li><strong>Contact.</strong> maricarmen.mariabonita@gmail.com</li>
+    </ul>
+
+    <h2>Privacy notice (simplified trial version)</h2>
+    <ul>
+      <li><strong>Data controller:</strong> Maricarmen Martínez Gutierrez. Address: [to be confirmed before launch].</li>
+      <li><strong>What data we receive.</strong> This site does not store data. If you use the inquiry form, your email program opens with a message addressed to Maricarmen that includes the name and stage you type; the data reaches her inbox only when you send it.</li>
+      <li><strong>What we use it for.</strong> Only to answer your request for information.</li>
+      <li><strong>Who we share it with.</strong> We do not sell it or share it with third parties.</li>
+      <li><strong>Your rights.</strong> You may request access, rectification, cancellation or objection regarding your data by writing to the contact email.</li>
+      <li><strong>Children’s data.</strong> We do not ask for data about babies or children.</li>
+    </ul>
+  </div>
+</main>
+<footer><p>© <span id="year">2026</span> Maricarmen Martínez Gutierrez. <span class="es">Todos los derechos reservados.</span><span class="en">All rights reserved.</span></p></footer>
+<script>
+function setL(l){document.body.className='lang-'+l;document.documentElement.lang=l;
+ document.getElementById('btn-es').classList.toggle('active',l==='es');document.getElementById('btn-en').classList.toggle('active',l==='en');
+ document.getElementById('btn-es').setAttribute('aria-pressed',l==='es');document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('d1000-lang',l)}catch(e){}}
+try{var s=localStorage.getItem('d1000-lang');if(s)setL(s)}catch(e){}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
