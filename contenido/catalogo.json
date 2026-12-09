@@ -1,0 +1,21 @@
+{
+  "_leeme": "Este es el UNICO archivo de configuracion. acceso_defecto aplica a las tarjetas x.1 a x.6 de cada etapa (libre | suscripcion | por_definir). Para cambiar una tarjeta concreta agrega una linea en 'tarjetas', por ejemplo: \"4.4\": { \"acceso\": \"libre\" }. Video y audio NO se declaran aqui: basta subir media/video/4.4.mp4 y media/audio/4.4.mp3.",
+  "version": 1,
+  "titular": "Maricarmen Martínez Gutierrez",
+  "adelanto": ["duracion", "rutina"],
+  "acceso_defecto": ["libre", "libre", "libre", "suscripcion", "suscripcion", "suscripcion"],
+  "etapas": [
+    { "id": 1,  "archivo": "etapa-01.md", "pill": { "es": "Etapa 1 · Sem 1–13",   "en": "Stage 1 · Wk 1–13" },   "aviso_salud": true },
+    { "id": 2,  "archivo": "etapa-02.md", "pill": { "es": "Etapa 2 · Sem 14–27",  "en": "Stage 2 · Wk 14–27" },  "aviso_salud": true },
+    { "id": 3,  "archivo": "etapa-03.md", "pill": { "es": "Etapa 3 · Sem 28–40",  "en": "Stage 3 · Wk 28–40" },  "aviso_salud": true },
+    { "id": 4,  "archivo": "etapa-04.md", "pill": { "es": "Etapa 4 · 0–3 Meses",  "en": "Stage 4 · 0–3 Mos" },   "aviso_salud": true },
+    { "id": 5,  "archivo": "etapa-05.md", "pill": { "es": "Etapa 5 · 4–6 Meses",  "en": "Stage 5 · 4–6 Mos" } },
+    { "id": 6,  "archivo": "etapa-06.md", "pill": { "es": "Etapa 6 · 7–9 Meses",  "en": "Stage 6 · 7–9 Mos" } },
+    { "id": 7,  "archivo": "etapa-07.md", "pill": { "es": "Etapa 7 · 10–12 Meses","en": "Stage 7 · 10–12 Mos" } },
+    { "id": 8,  "archivo": "etapa-08.md", "pill": { "es": "Etapa 8 · 13–15 Meses","en": "Stage 8 · 13–15 Mos" } },
+    { "id": 9,  "archivo": "etapa-09.md", "pill": { "es": "Etapa 9 · 16–18 Meses","en": "Stage 9 · 16–18 Mos" } },
+    { "id": 10, "archivo": "etapa-10.md", "pill": { "es": "Etapa 10 · 19–21 Meses","en": "Stage 10 · 19–21 Mos" } },
+    { "id": 11, "archivo": "etapa-11.md", "pill": { "es": "Etapa 11 · 22–24 Meses","en": "Stage 11 · 22–24 Mos" } }
+  ],
+  "tarjetas": {}
+}
