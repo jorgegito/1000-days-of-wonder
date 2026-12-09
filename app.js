@@ -167,7 +167,7 @@
     var btn = $('.btn-toggle', art), body = $('.card-body', art); if (!btn || !body) return;
     var open = typeof force === 'boolean' ? force : btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', open); body.hidden = !open; art.classList.toggle('open', open);
-    if (open) loadMedia(id, $('.media-box', body));
+    if (open) { loadMedia(id, $('.media-box', body)); setTimeout(function () { art.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   }
 
   /* ---------- idioma ---------- */
